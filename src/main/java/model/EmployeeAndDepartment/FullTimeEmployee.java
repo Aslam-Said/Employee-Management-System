@@ -8,13 +8,16 @@ public class FullTimeEmployee extends Employee{
                             String name, int monthlyBonus, int monthlySalary) {
         super(salary, Gender, Type, age, department, name);
         if(MonthlySalary<=0)
-            throw new IllegalArgumentException("Invalid Monthly salary: it must be greater than zero");
-        else
-            MonthlyBonus = monthlyBonus;
-        if(MonthlyBonus<=0)
-            throw new IllegalArgumentException("Invalid Monthly Bonus :it must be greater than zero");
+            errors.put("Monthly Salary","Invalid Monthly salary: it must be greater than zero");
         else
             MonthlySalary = monthlySalary;
+        if(MonthlyBonus<=0)
+            errors.put("Monthly Bonus","Invalid Monthly Bonus :it must be greater than zero");
+        else
+            MonthlyBonus = monthlyBonus;
+        if (!errors.isEmpty()){
+            throw new validationException(errors);
+        }
     }
 
 
