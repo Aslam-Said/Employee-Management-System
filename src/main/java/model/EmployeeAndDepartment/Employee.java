@@ -1,5 +1,8 @@
 package model.EmployeeAndDepartment;
 
+import java.util.HashMap;
+import java.util.Map;
+
 public abstract class Employee {
 
     public enum gender {
@@ -28,10 +31,12 @@ public abstract class Employee {
 
     private gender Gender;
 
+    protected Map<String,String>errors=new HashMap<>();
+
     public Employee(double salary, gender gender, type Type,
                     int age, Departments department, String name) {
         if(salary<=0){
-            throw new IllegalArgumentException("Invaild Salary");
+            errors.put("Salary","Invaild Salary : it must be greater than zero");
         }
         else
             this.Salary=salary;
@@ -41,16 +46,14 @@ public abstract class Employee {
         this.Type = Type;
 
         if(age<=0) {
-            throw new IllegalArgumentException("Invaild Age");
+            errors.put("Age","Invaild Age: it must be greater than zero");
         }
         else
             this.Age=age;
 
-        if(department==null)
-            throw new IllegalArgumentException("Invaild Department");
-        else
-            Department = department;
-
+        Department = department;  // we don't need a validation we constract it with dropbox
+        if(name.isBlank())
+            errors.put("Name","You must filled this section");
         Name = name;
 
         cnt++;
