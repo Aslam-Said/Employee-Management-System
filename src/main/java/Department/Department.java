@@ -5,7 +5,7 @@ public class Department {
     private DepartmentName DepartmentName;
     private  final int  DepartmentID;
     private ArrayList<Employee> Employees = new ArrayList<>();
-    public Department(DepartmentName DepartmentName, int DepartmentID) {
+    public Department() {
         this.DepartmentName = DepartmentName;
         this.DepartmentID = DepartmentID;
     }
