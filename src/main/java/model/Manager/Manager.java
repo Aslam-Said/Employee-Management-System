@@ -6,6 +6,7 @@ import model.Core.searchEmployee;
 import model.EmployeeAndDepartment.Department;
 import model.EmployeeAndDepartment.DepartmentName;
 import model.EmployeeAndDepartment.Employee;
+import model.EmployeeAndDepartment.FullTimeEmployee;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -82,5 +83,15 @@ public class Manager {
         }
     }
 
+    public Boolean addUser(Employee.gender gender, Employee.type type, int Age, DepartmentName department,
+                           String Name,double monthly, double bonus){
+        try {
+            Employee employee;
+            if(type== Employee.type.FullTime){
+                employee=new FullTimeEmployee(gender,type,Age,)
+            }
+        }
+
+    }
 
 }
