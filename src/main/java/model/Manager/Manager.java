@@ -17,29 +17,26 @@ public class Manager {
     private Account user;
     private ConnectionEmployees connection;
     private ArrayList<Employee> employees;
-    private Department dep1;
-    private Department dep2;
-    private Department dep3;
-    private Department dep4;
-    private Department dep5;
+    private Department[] dep;
 
 
     public Manager() throws IOException {
         this.connection = new ConnectionEmployees();
         this.employees = connection.read();
         int i = 1;
-        this.dep1 = new Department(DepartmentName.HUMAN_RESOURCES , i++);
-        this.dep2 = new Department(DepartmentName.IT, i++);
-        this.dep3 = new Department(DepartmentName.FINANCE , i++);
-        this.dep4 = new Department(DepartmentName.MARKETING , i++);
-        this.dep5 = new Department(DepartmentName.SALES , i++);
+        this.dep = new Department[5];
+        this.dep[0] = new Department(DepartmentName.IT, i++);
+        this.dep[1] = new Department(DepartmentName.HUMAN_RESOURCES, i++);
+        this.dep[2] = new Department(DepartmentName.FINANCE , i++);
+        this.dep[3] = new Department(DepartmentName.MARKETING , i++);
+        this.dep[4] = new Department(DepartmentName.SALES , i++);
 
         for(Employee e : employees){
-            if(e.getDepartment().getDepartmentID() == 1)e.setDepartment(dep1);
-            else if(e.getDepartment().getDepartmentID() == 2)e.setDepartment(dep2);
-            else if(e.getDepartment().getDepartmentID() == 3)e.setDepartment(dep3);
-            else if(e.getDepartment().getDepartmentID() == 4)e.setDepartment(dep4);
-            else if(e.getDepartment().getDepartmentID() == 5)e.setDepartment(dep5);
+            if(e.getDepartment().getDepartmentID() == 1)e.setDepartment(dep[0]);
+            else if(e.getDepartment().getDepartmentID() == 2)e.setDepartment(dep[1]);
+            else if(e.getDepartment().getDepartmentID() == 3)e.setDepartment(dep[2]);
+            else if(e.getDepartment().getDepartmentID() == 4)e.setDepartment(dep[3]);
+            else if(e.getDepartment().getDepartmentID() == 5)e.setDepartment(dep[4]);
         }
 
         this.login = new Login();
