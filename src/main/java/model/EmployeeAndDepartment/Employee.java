@@ -27,7 +27,7 @@ public abstract class Employee {
 
     private type Type;
 
-    private double Salary;
+    protected double Salary;
 
     private gender Gender;
 
@@ -112,14 +112,6 @@ public abstract class Employee {
 
     public void setType(type Type) {
         this.Type = Type;
-    }
-
-    public Boolean setSalary(double salary) {
-        if(salary<=0){
-            return false;
-        }
-        Salary = salary;
-        return true;
     }
 
     public abstract Boolean updateSalary(double x,double y);
