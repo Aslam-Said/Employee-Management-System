@@ -47,7 +47,7 @@ public abstract class Employee {
             this.Age=age;
 
         if(department==null)
-            throw new IllegalArgumentException("Invaild Department");
+            throw new IllegalArgumentException("Invaild model.Department");
         else
             Department = department;
 

@@ -1,4 +1,4 @@
-package Department;
+package model.EmployeeAndDepartment;
 public enum DepartmentName {
     IT,
     HUMAN_RESOURCES,
