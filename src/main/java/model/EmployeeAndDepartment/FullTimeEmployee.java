@@ -1,10 +1,10 @@
 package model.EmployeeAndDepartment;
-import java.util.Scanner;
+import Department.Department;
 public class FullTimeEmployee extends Employee{
     private double MonthlySalary;
     private double MonthlyBonus;
 
-    public FullTimeEmployee(double salary, gender Gender, type Type, int age, Departments department,
+    public FullTimeEmployee(double salary, gender Gender, type Type, int age, Department department,
                             String name, int monthlyBonus, int monthlySalary) {
         super(salary, Gender, Type, age, department, name);
         if(MonthlySalary<=0)
