@@ -1,5 +1,5 @@
 package model.EmployeeAndDepartment;
-import Department.Department;
+import model.EmployeeAndDepartment.Department;
 public class FullTimeEmployee extends Employee{
     private double MonthlySalary;
     private double MonthlyBonus;

@@ -18,7 +18,7 @@ public abstract class Employee {
 
     private String Name;
 
-    private Departments Department;
+    private Department department;
 
     private int Age;
 
@@ -29,7 +29,7 @@ public abstract class Employee {
     private gender Gender;
 
     public Employee(double salary, gender gender, type Type,
-                    int age, Departments department, String name) {
+                    int age, Department department, String name) {
         if(salary<=0){
             throw new IllegalArgumentException("Invaild Salary");
         }
@@ -49,7 +49,7 @@ public abstract class Employee {
         if(department==null)
             throw new IllegalArgumentException("Invaild model.Department");
         else
-            Department = department;
+            this.department = department;
 
         Name = name;
 
@@ -79,8 +79,8 @@ public abstract class Employee {
         return Age;
     }
 
-    public Departments getDepartment() {
-        return Department;
+    public Department getDepartment() {
+        return department;
     }
 
     public String getName() {
@@ -91,11 +91,11 @@ public abstract class Employee {
         Name = name;
     }
 
-    public Boolean setDepartment(Departments department) {
+    public Boolean setDepartment(Department department) {
         if(department==null){
             return false;
         }
-        Department = department;
+        this.department = department;
         return true;
     }
 
