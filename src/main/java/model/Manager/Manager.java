@@ -3,10 +3,7 @@ package model.Manager;
 import model.Connection.ConnectionEmployees;
 import model.Core.Login;
 import model.Core.searchEmployee;
-import model.EmployeeAndDepartment.Department;
-import model.EmployeeAndDepartment.DepartmentName;
-import model.EmployeeAndDepartment.Employee;
-import model.EmployeeAndDepartment.FullTimeEmployee;
+import model.EmployeeAndDepartment.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -85,8 +82,15 @@ public class Manager {
         try {
             Employee employee;
             if(type== Employee.type.FullTime){
-                employee=new FullTimeEmployee(gender,type,Age,)
+                employee=new FullTimeEmployee(gender,type,Age,dep[department.ordinal()],Name,bonus,monthly);
             }
+            else
+                employee= new PartTimeEmployee(gender,Age,dep[department.ordinal()],Name,monthly,bonus);
+        }
+        catch (validationException e){
+
+
+
         }
 
     }
