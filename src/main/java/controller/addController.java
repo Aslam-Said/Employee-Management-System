@@ -40,7 +40,7 @@ public class addController {
         TypeCombo.getItems().setAll(Employee.type.FullTime, Employee.type.PartTime);
         DepartmentCombo.getItems().setAll(DepartmentName.IT,DepartmentName.FINANCE,DepartmentName.SALES,
                                 DepartmentName.HUMAN_RESOURCES,DepartmentName.MARKETING);
-        typeCombo.valueProperty().addListener((obs, oldType, newType) -> renderDynamicFields(newType));
+        TypeCombo.valueProperty().addListener((obs, oldType, newType) -> renderDynamicField(newType));
     }
 
     private Label createError(String s){
@@ -74,7 +74,7 @@ public class addController {
 
     }
 
-    private void renderDynamicField(String Type){
+    private void renderDynamicField(Employee.type type ){
         dynamicFieldsBox.getChildren().clear();
         errorLabel.remove("monthlySalary");
         errorLabel.remove("bonusSalary");
@@ -85,7 +85,7 @@ public class addController {
         BonusSalaryField = null;
         TotalSalaryLabel = null;
 
-        if("FullTime".equals(Type)){
+        if(Employee.type.FullTime.equals(type)){
             MonthlySalaryField=new TextField();
             BonusSalaryField=new TextField();
 
@@ -122,19 +122,23 @@ public class addController {
 
             int Age=Integer.parseInt(ageField.getText());
 
-            Employee.gender gender;
-
-            if(GenderCombo.getValue()=="Male")
-                gender= Employee.gender.Male;
-            else
-                gender= Employee.gender.Female;
-
-            Employee.type type;
-
-            if(TypeCombo.getValue())
+            Employee.gender gender =GenderCombo.getValue();
 
 
+            Employee.type type=TypeCombo.getValue();
 
+            DepartmentName department=DepartmentCombo.getValue();
+
+            double monthly=Double.parseDouble(MonthlySalaryField.getText());
+
+            double bouns=Double.parseDouble(BonusSalaryField.getText());
+
+            try {
+                new manger.add(gender,type,Age,department,Name,monthly,bouns);
+            }
+            catch (validationException e) {
+
+            }
     }
 
     

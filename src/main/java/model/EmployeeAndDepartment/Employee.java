@@ -33,13 +33,8 @@ public abstract class Employee {
 
     protected Map<String,String>errors=new HashMap<>();
 
-    public Employee(double salary, gender gender, type Type,
+    public Employee( gender gender, type Type,
                     int age, Department department, String name) {
-        if(salary<=0){
-            errors.put("Salary","Invaild Salary : it must be greater than zero");
-        }
-        else
-            this.Salary=salary;
 
         this.Gender = gender;
 
@@ -115,6 +110,7 @@ public abstract class Employee {
     }
 
     public abstract Boolean updateSalary(double x,double y);
+
 
 
 }
