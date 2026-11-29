@@ -1,5 +1,4 @@
 package model.EmployeeAndDepartment;
-import Department.Department;
 import java.util.HashMap;
 import java.util.Map;
 public class PartTimeEmployee extends Employee {
@@ -8,12 +7,13 @@ public class PartTimeEmployee extends Employee {
     private double hoursWorked;
 
     public PartTimeEmployee(gender Gender, int age, Department department, String name, double hourlyRate, double hoursWorked) {
-        super(computeSalary(hourlyRate, hoursWorked), Gender, type.PartTime, age, department, name);
+        super( Gender, type.PartTime, age, department, name);
         this.hourlyRate = hourlyRate;
         this.hoursWorked = hoursWorked;
         if (!errors.isEmpty()) {
             throw new validationException(errors);
         }
+        this.Salary=computeSalary(hourlyRate,hoursWorked);
     }
 
     private static double computeSalary(double hourlyRate, double hoursWorked) {
@@ -39,21 +39,22 @@ public class PartTimeEmployee extends Employee {
         if (hourlyRate <= 0)
             return false;
         this.hourlyRate = hourlyRate;
-        return setSalary(this.hourlyRate * this.hoursWorked);
+        return updateSalary(this.hourlyRate , this.hoursWorked);
     }
 
     public Boolean setHoursWorked(double hoursWorked) {
         if (hoursWorked <= 0)
             return false;
         this.hoursWorked = hoursWorked;
-        return setSalary(this.hourlyRate * this.hoursWorked);
+        return updateSalary(this.hourlyRate , this.hoursWorked);
     }
 
     public Boolean updateSalary(double hourlyRate, double hoursWorked) {
         if (hourlyRate <= 0 || hoursWorked <= 0)
             return false;
+        this.Salary=computeSalary(hourlyRate,hoursWorked);
         this.hourlyRate = hourlyRate;
         this.hoursWorked = hoursWorked;
-        return setSalary(hourlyRate * hoursWorked);
+        return true;
     }
 }

@@ -62,4 +62,8 @@ public class Login {
             this.correctUserPass = false;
         }
     }
+
+    public Boolean success(){
+        return successfulLogin && correctUserPass && user.getLoggedIn();
+    }
 }
