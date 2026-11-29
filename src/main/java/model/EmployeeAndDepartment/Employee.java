@@ -114,6 +114,14 @@ public abstract class Employee {
         this.Type = Type;
     }
 
+    public Boolean setSalary(double salary) {
+        if (salary <= 0) {
+            return false;
+        }
+        this.Salary = salary;
+        return true;
+    }
+
     public abstract Boolean updateSalary(double x,double y);
 
 
