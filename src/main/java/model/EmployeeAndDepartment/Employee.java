@@ -1,5 +1,6 @@
 package model.EmployeeAndDepartment;
 
+import Department.Department;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -21,7 +22,7 @@ public abstract class Employee {
 
     private String Name;
 
-    private Departments Department;
+    private Department Department;
 
     private int Age;
 
@@ -34,7 +35,7 @@ public abstract class Employee {
     protected Map<String,String>errors=new HashMap<>();
 
     public Employee(double salary, gender gender, type Type,
-                    int age, Departments department, String name) {
+                    int age, Department department, String name) {
         if(salary<=0){
             errors.put("Salary","Invaild Salary : it must be greater than zero");
         }
@@ -82,7 +83,7 @@ public abstract class Employee {
         return Age;
     }
 
-    public Departments getDepartment() {
+    public Department getDepartment() {
         return Department;
     }
 
@@ -94,7 +95,7 @@ public abstract class Employee {
         Name = name;
     }
 
-    public Boolean setDepartment(Departments department) {
+    public Boolean setDepartment(Department department) {
         if(department==null){
             return false;
         }
