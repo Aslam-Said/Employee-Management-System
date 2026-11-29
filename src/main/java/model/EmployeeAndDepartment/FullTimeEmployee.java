@@ -1,10 +1,10 @@
 package model.EmployeeAndDepartment;
-import java.util.Scanner;
+import model.EmployeeAndDepartment.Department;
 public class FullTimeEmployee extends Employee{
     private double MonthlySalary;
     private double MonthlyBonus;
 
-    public FullTimeEmployee(double salary, gender Gender, type Type, int age, Departments department,
+    public FullTimeEmployee(double salary, gender Gender, type Type, int age, Department department,
                             String name, int monthlyBonus, int monthlySalary) {
         super(salary, Gender, Type, age, department, name);
         if(MonthlySalary<=0)
@@ -16,11 +16,8 @@ public class FullTimeEmployee extends Employee{
         else
             MonthlyBonus = monthlyBonus;
         if (!errors.isEmpty()){
-
             throw new validationException(errors);
-
         }
-
     }
 
 
@@ -47,18 +44,8 @@ public class FullTimeEmployee extends Employee{
         return true;
     }
 
-    public static double calculateSalary(double monthlySalary,double monthlyBonus){
-        if(monthlyBonus<=0||monthlySalary<=0)
-            return -1;
-
-        return monthlyBonus+monthlySalary;
-    }
     public Boolean updateSalary(double monthlySalary,double monthlyBonus){
-        if(calculateSalary(monthlySalary,monthlyBonus)==-1)
-            return false;
-        this.Salary=calculateSalary(monthlySalary,monthlyBonus);
-        this.MonthlyBonus=monthlyBonus;
-        this.MonthlySalary=monthlySalary;
+        this.setSalary(this.MonthlySalary+this.MonthlyBonus);
         return true;
     }
 }

@@ -1,8 +1,5 @@
 package model.EmployeeAndDepartment;
 
-import java.util.HashMap;
-import java.util.Map;
-
 public abstract class Employee {
 
     public enum gender {
@@ -21,22 +18,20 @@ public abstract class Employee {
 
     private String Name;
 
-    private Departments Department;
+    private Department department;
 
     private int Age;
 
     private type Type;
 
-    protected double Salary;
+    private double Salary;
 
     private gender Gender;
 
-    protected Map<String,String>errors=new HashMap<>();
-
     public Employee(double salary, gender gender, type Type,
-                    int age, Departments department, String name) {
+                    int age, Department department, String name) {
         if(salary<=0){
-            errors.put("Salary","Invaild Salary : it must be greater than zero");
+            throw new IllegalArgumentException("Invaild Salary");
         }
         else
             this.Salary=salary;
@@ -46,14 +41,16 @@ public abstract class Employee {
         this.Type = Type;
 
         if(age<=0) {
-            errors.put("Age","Invaild Age: it must be greater than zero");
+            throw new IllegalArgumentException("Invaild Age");
         }
         else
             this.Age=age;
 
-        Department = department;  // we don't need a validation we constract it with dropbox
-        if(name.isBlank())
-            errors.put("Name","You must filled this section");
+        if(department==null)
+            throw new IllegalArgumentException("Invaild model.Department");
+        else
+            this.department = department;
+
         Name = name;
 
         cnt++;
@@ -82,8 +79,8 @@ public abstract class Employee {
         return Age;
     }
 
-    public Departments getDepartment() {
-        return Department;
+    public Department getDepartment() {
+        return department;
     }
 
     public String getName() {
@@ -94,11 +91,11 @@ public abstract class Employee {
         Name = name;
     }
 
-    public Boolean setDepartment(Departments department) {
+    public Boolean setDepartment(Department department) {
         if(department==null){
             return false;
         }
-        Department = department;
+        this.department = department;
         return true;
     }
 
@@ -112,6 +109,14 @@ public abstract class Employee {
 
     public void setType(type Type) {
         this.Type = Type;
+    }
+
+    public Boolean setSalary(double salary) {
+        if(salary<=0){
+            return false;
+        }
+        Salary = salary;
+        return true;
     }
 
     public abstract Boolean updateSalary(double x,double y);
