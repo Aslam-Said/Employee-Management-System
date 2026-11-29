@@ -1,5 +1,5 @@
 
-package Department;
+package model.EmployeeAndDepartment;
 
 import java.util.ArrayList;
 

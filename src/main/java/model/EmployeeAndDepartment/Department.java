@@ -1,7 +1,6 @@
 
-package Department;
+package model.EmployeeAndDepartment;
 
-import model.EmployeeAndDepartment.Employee;
 import java.util.ArrayList;
 
 public class Department {

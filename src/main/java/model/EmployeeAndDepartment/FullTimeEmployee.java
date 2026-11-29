@@ -1,5 +1,5 @@
 package model.EmployeeAndDepartment;
-import Department.Department;
+import model.EmployeeAndDepartment.Department;
 public class FullTimeEmployee extends Employee{
     private double MonthlySalary;
     private double MonthlyBonus;
@@ -44,8 +44,18 @@ public class FullTimeEmployee extends Employee{
         return true;
     }
 
+    public static double calculateSalary(double monthlySalary,double monthlyBonus){
+        if(monthlyBonus<=0||monthlySalary<=0)
+            return -1;
+
+        return monthlyBonus+monthlySalary;
+    }
     public Boolean updateSalary(double monthlySalary,double monthlyBonus){
-        this.setSalary(this.MonthlySalary+this.MonthlyBonus);
+        if(calculateSalary(monthlySalary,monthlyBonus)==-1)
+            return false;
+        this.Salary=calculateSalary(monthlySalary,monthlyBonus);
+        this.MonthlyBonus=monthlyBonus;
+        this.MonthlySalary=monthlySalary;
         return true;
     }
 }

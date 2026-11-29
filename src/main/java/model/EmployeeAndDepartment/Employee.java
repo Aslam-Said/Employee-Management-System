@@ -1,6 +1,5 @@
 package model.EmployeeAndDepartment;
 
-import Department.Department;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -22,13 +21,13 @@ public abstract class Employee {
 
     private String Name;
 
-    private Department Department;
+    private Department department;
 
     private int Age;
 
     private type Type;
 
-    private double Salary;
+    protected double Salary;
 
     private gender Gender;
 
@@ -52,7 +51,7 @@ public abstract class Employee {
         else
             this.Age=age;
 
-        Department = department;  // we don't need a validation we constract it with dropbox
+        this.department = department;  // we don't need a validation we constract it with dropbox
         if(name.isBlank())
             errors.put("Name","You must filled this section");
         Name = name;
@@ -84,7 +83,7 @@ public abstract class Employee {
     }
 
     public Department getDepartment() {
-        return Department;
+        return department;
     }
 
     public String getName() {
@@ -99,7 +98,7 @@ public abstract class Employee {
         if(department==null){
             return false;
         }
-        Department = department;
+        this.department = department;
         return true;
     }
 
@@ -113,14 +112,6 @@ public abstract class Employee {
 
     public void setType(type Type) {
         this.Type = Type;
-    }
-
-    public Boolean setSalary(double salary) {
-        if(salary<=0){
-            return false;
-        }
-        Salary = salary;
-        return true;
     }
 
     public abstract Boolean updateSalary(double x,double y);

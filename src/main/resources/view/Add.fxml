@@ -10,7 +10,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="15.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -24,10 +24,14 @@
             </Label>
             <HBox spacing="20.0">
                <children>
-                  <TextField fx:id="FirstNameField" promptText="First Name" HBox.hgrow="ALWAYS" />
-                  <TextField fx:id="LasrNameField" promptText="Last Name" HBox.hgrow="ALWAYS" />
+                  <TextField fx:id="FullNameField" promptText="Full Name" HBox.hgrow="ALWAYS" />
                </children>
             </HBox>
+            <Label fx:id="NameErrorLabel" text="Invaild Name" textFill="RED" visible="false" wrapText="true">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
          </children>
       </VBox>
       <HBox spacing="20.0">
@@ -39,7 +43,12 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="ageField" promptText="Enter Age" />
+                  <TextField fx:id="ageField" maxWidth="-Infinity" prefWidth="300.0" promptText="Enter Age" />
+                  <Label fx:id="AgeErrorLabel" text="Invaild Age: must greater than zero" textFill="#f20202" visible="false" wrapText="true">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
                </children>
             </VBox>
             <VBox spacing="5.0" HBox.hgrow="ALWAYS">
@@ -49,7 +58,7 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="genderCombo" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Select Gender" />
+                  <ComboBox fx:id="GenderCombo" maxWidth="1.7976931348623157E308" prefWidth="250.0" promptText="Select Gender" />
                </children>
             </VBox>
          </children>
@@ -63,7 +72,7 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="departmentCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Department" />
+                  <ComboBox fx:id="DepartmentCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Department" />
                </children>
             </VBox>
             <VBox spacing="5.0" HBox.hgrow="ALWAYS">
@@ -73,7 +82,7 @@
                         <Font name="System Bold" size="13.0" />
                      </font>
                   </Label>
-                  <ComboBox fx:id="typeCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Type" />
+                  <ComboBox fx:id="TypeCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Type" />
                </children>
             </VBox>
          </children>
@@ -81,7 +90,7 @@
       <VBox fx:id="dynamicFieldBox" spacing="10.0" VBox.vgrow="ALWAYS" />
       <HBox alignment="BOTTOM_RIGHT">
          <children>
-            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" text="Save">
+            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" text="Add">
                <font>
                   <Font size="13.0" />
                </font>
