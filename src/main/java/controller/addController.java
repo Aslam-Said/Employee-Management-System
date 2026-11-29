@@ -9,21 +9,18 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.TextField;
 
 import javafx.scene.control.Label;
-import model.EmployeeAndDepartment.Employee;
-import model.EmployeeAndDepartment.FullTimeEmployee;
+import model.EmployeeAndDepartment.*;
 
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
-
-import model.EmployeeAndDepartment.FullTimeEmployee;
 
 public class addController {
     @FXML private TextField FullNameField;
     @FXML private TextField ageField;
     @FXML private ComboBox<Employee.type> TypeCombo;
     @FXML private ComboBox<Employee.gender> GenderCombo;
-    @FXML private ComboBox<de> DepartmentCombo;
+    @FXML private ComboBox<DepartmentName> DepartmentCombo;
     @FXML private Label NameErrorLabel;
     @FXML private Label AgeErrorLabel;
     @FXML private VBox dynamicFieldsBox;
@@ -39,9 +36,11 @@ public class addController {
 
 
     public void initialize(){
-        GenderCombo.getItems().setAll("Male","Female");
-        TypeCombo.getItems().setAll("FullTime","PartTime");
-        DepartmentCombo.getItems().setAll("Human Resource","Sales","IT","Finance","Marketing");
+        GenderCombo.getItems().setAll(Employee.gender.Male, Employee.gender.Female);
+        TypeCombo.getItems().setAll(Employee.type.FullTime, Employee.type.PartTime);
+        DepartmentCombo.getItems().setAll(DepartmentName.IT,DepartmentName.FINANCE,DepartmentName.SALES,
+                                DepartmentName.HUMAN_RESOURCES,DepartmentName.MARKETING);
+        TypeCombo.valueProperty().addListener((obs, oldType, newType) -> renderDynamicField(newType));
     }
 
     private Label createError(String s){
@@ -75,7 +74,7 @@ public class addController {
 
     }
 
-    private void renderDynamicField(String Type){
+    private void renderDynamicField(Employee.type type ){
         dynamicFieldsBox.getChildren().clear();
         errorLabel.remove("monthlySalary");
         errorLabel.remove("bonusSalary");
@@ -86,7 +85,7 @@ public class addController {
         BonusSalaryField = null;
         TotalSalaryLabel = null;
 
-        if("FullTime".equals(Type)){
+        if(Employee.type.FullTime.equals(type)){
             MonthlySalaryField=new TextField();
             BonusSalaryField=new TextField();
 
@@ -123,19 +122,23 @@ public class addController {
 
             int Age=Integer.parseInt(ageField.getText());
 
-            Employee.gender gender;
-
-            if(GenderCombo.getValue()=="Male")
-                gender= Employee.gender.Male;
-            else
-                gender= Employee.gender.Female;
-
-            Employee.type type;
-
-            if(TypeCombo.getValue())
+            Employee.gender gender =GenderCombo.getValue();
 
 
+            Employee.type type=TypeCombo.getValue();
 
+            DepartmentName department=DepartmentCombo.getValue();
+
+            double monthly=Double.parseDouble(MonthlySalaryField.getText());
+
+            double bouns=Double.parseDouble(BonusSalaryField.getText());
+
+            try {
+                new manger.add(gender,type,Age,department,Name,monthly,bouns);
+            }
+            catch (validationException e) {
+
+            }
     }
 
     
