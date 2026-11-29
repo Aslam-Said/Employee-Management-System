@@ -16,8 +16,11 @@ public class FullTimeEmployee extends Employee{
         else
             MonthlyBonus = monthlyBonus;
         if (!errors.isEmpty()){
+
             throw new validationException(errors);
+
         }
+
     }
 
 

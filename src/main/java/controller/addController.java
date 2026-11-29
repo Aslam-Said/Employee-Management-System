@@ -9,21 +9,18 @@ import javafx.scene.paint.Color;
 import javafx.scene.control.TextField;
 
 import javafx.scene.control.Label;
-import model.EmployeeAndDepartment.Employee;
-import model.EmployeeAndDepartment.FullTimeEmployee;
+import model.EmployeeAndDepartment.*;
 
 import java.awt.*;
 import java.util.HashMap;
 import java.util.Map;
-
-import model.EmployeeAndDepartment.FullTimeEmployee;
 
 public class addController {
     @FXML private TextField FullNameField;
     @FXML private TextField ageField;
     @FXML private ComboBox<Employee.type> TypeCombo;
     @FXML private ComboBox<Employee.gender> GenderCombo;
-    @FXML private ComboBox<de> DepartmentCombo;
+    @FXML private ComboBox<DepartmentName> DepartmentCombo;
     @FXML private Label NameErrorLabel;
     @FXML private Label AgeErrorLabel;
     @FXML private VBox dynamicFieldsBox;
@@ -39,9 +36,11 @@ public class addController {
 
 
     public void initialize(){
-        GenderCombo.getItems().setAll("Male","Female");
-        TypeCombo.getItems().setAll("FullTime","PartTime");
-        DepartmentCombo.getItems().setAll("Human Resource","Sales","IT","Finance","Marketing");
+        GenderCombo.getItems().setAll(Employee.gender.Male, Employee.gender.Female);
+        TypeCombo.getItems().setAll(Employee.type.FullTime, Employee.type.PartTime);
+        DepartmentCombo.getItems().setAll(DepartmentName.IT,DepartmentName.FINANCE,DepartmentName.SALES,
+                                DepartmentName.HUMAN_RESOURCES,DepartmentName.MARKETING);
+        typeCombo.valueProperty().addListener((obs, oldType, newType) -> renderDynamicFields(newType));
     }
 
     private Label createError(String s){
