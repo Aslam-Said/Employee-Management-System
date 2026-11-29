@@ -2,12 +2,15 @@ package model.Manager;
 
 import model.Connection.ConnectionEmployees;
 import model.Core.Login;
+import model.Core.searchEmployee;
 import model.EmployeeAndDepartment.Department;
 import model.EmployeeAndDepartment.DepartmentName;
 import model.EmployeeAndDepartment.Employee;
 
 import java.io.IOException;
 import java.util.ArrayList;
+
+import static model.Core.Update.update;
 
 public class Manager {
     private Login login;
@@ -60,4 +63,24 @@ public class Manager {
         attemptLogin();
         return login.showMessage();
     }
+
+    public void updateUser(Employee employee , String name , int age , double x , double y){
+        if(employee.getType() == Employee.type.FullTime){
+            try {
+                update(employee,name , age , x , y);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException(e.getMessage());
+            }
+
+        }
+        else{
+            try {
+                update(employee , name , age , x , (int)y);
+            } catch (IllegalArgumentException e) {
+                throw new IllegalArgumentException(e.getMessage());
+            }
+        }
+    }
+
+
 }
