@@ -1,6 +1,6 @@
 package model.Core;
 
-import Department.Department;
+import model.EmployeeAndDepartment.Department;
 import model.EmployeeAndDepartment.Employee;
 
 import java.util.ArrayList;
