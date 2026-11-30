@@ -9,7 +9,7 @@ import model.Manager.Manager;
 import java.io.IOException;
 
 
-public class HomeControlloer {
+public class HomeController {
 
     @FXML
     private BorderPane contentPane;

@@ -11,7 +11,7 @@ import model.EmployeeAndDepartment.*;
 import model.Manager.Manager;
 
 import java.io.IOException;
-
+import model.Core.*;
 public class LoginController {
 
     @FXML private TextField Username;
