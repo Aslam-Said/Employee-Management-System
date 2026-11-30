@@ -61,6 +61,10 @@ public class addController {
 
     }
 
+    public void setManger(Manager manger){
+        this.manger=manger;
+    }
+
     private Label createError(String s){
         Label err = new Label();
         err.setTextFill(Color.CRIMSON);

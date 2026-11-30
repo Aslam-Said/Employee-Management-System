@@ -18,9 +18,9 @@ public class Manager {
     private ConnectionEmployees connection;
     private ArrayList<Employee> employees;
     private Department[] dep;
+    private static Manager manager;
 
-
-    public Manager() throws IOException {
+    private Manager() throws IOException {
         this.connection = new ConnectionEmployees();
         this.employees = connection.read();
         int i = 1;
@@ -42,6 +42,13 @@ public class Manager {
         this.login = new Login();
         this.user = null;
 
+    }
+
+    public Manager getInstance() throws IOException {
+        if(manager==null)
+            return new Manager();
+        else
+            return manager;
     }
 
     private void enterUserPass(String username , String password){
