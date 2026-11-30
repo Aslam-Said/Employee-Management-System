@@ -25,6 +25,13 @@ public class Manager {
     private Manager() throws IOException {
         this.connection = new ConnectionEmployees();
         this.employees = connection.read();
+        if(employees.isEmpty()){
+            Employee.setStartCnt(0);
+        }
+        else if (!employees.isEmpty()) {
+            Employee last = employees.get(employees.size() - 1);
+            Employee.setStartCnt(last.getId());
+        }
         int i = 1;
         this.dep = new Department[5];
         this.dep[0] = new Department(DepartmentName.IT, i++);

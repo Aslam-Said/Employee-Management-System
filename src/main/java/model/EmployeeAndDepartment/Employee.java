@@ -47,6 +47,8 @@ public abstract class Employee {
 
     protected Map<String,String>errors=new HashMap<>();
 
+    private int startCnt;
+
     public Employee(){};
 
     public Employee( gender gender, type Type,
@@ -84,6 +86,10 @@ public abstract class Employee {
 
         Id = cnt;
 
+    }
+
+    public static void setStartCnt(int startCnt) {
+        cnt = startCnt;
     }
 
     public int getId() {
@@ -144,6 +150,14 @@ public abstract class Employee {
         }
         this.Salary = salary;
         return true;
+    }
+
+    public void setGender(Employee.gender gender) {
+        this.Gender = gender;
+    }
+
+    public void setId(int id) {
+        this.Id = id;
     }
 
     public abstract Boolean updateSalary(double x,double y);
