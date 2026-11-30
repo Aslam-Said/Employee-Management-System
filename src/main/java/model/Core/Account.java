@@ -14,6 +14,8 @@ public class Account {
         this.loggedIn = false;
     }
 
+    public Account() { };
+
     public String getUsername() {
         return username;
     }

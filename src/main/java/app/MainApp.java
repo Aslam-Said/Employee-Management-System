@@ -10,8 +10,8 @@ public class MainApp extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Manager manager = null;
-        manager.getInstance();
+
+        Manager.getInstance();
         Parent root = FXMLLoader.load(getClass().getResource("/view/Login.fxml"));
         stage.setTitle("Login");
         stage.setScene(new Scene(root, 900, 600));
