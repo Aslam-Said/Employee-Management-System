@@ -29,7 +29,7 @@ public class ConnectionEmployees {
 
     public ArrayList<Employee> read() throws IOException {
         if (Files.notExists(databaseFile) || Files.size(databaseFile) == 0) {
-            return new ArrayList<>();
+            return new ArrayList<Employee>();
         }
         return mapper.readValue(databaseFile.toFile(), new TypeReference<ArrayList<Employee>>() {});
     }

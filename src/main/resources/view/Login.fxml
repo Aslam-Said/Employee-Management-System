@@ -19,7 +19,7 @@
             </Label>
             <TextField fx:id="Username" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="38.0" prefWidth="250.0" promptText="username" />
             <PasswordField fx:id="Password" maxHeight="-Infinity" maxWidth="-Infinity" prefHeight="38.0" prefWidth="250.0" promptText="password" />
-            <Button fx:id="login" mnemonicParsing="false" onAction="#Login" text="Login" />
+            <Button fx:id="loginButtton" mnemonicParsing="false" onAction="#Login" text="Login" />
             <Label fx:id="errorlabel" styleClass="error-label" text="Invaild username or password" textFill="#fa0707" visible="false">
                <font>
                   <Font size="16.0" />

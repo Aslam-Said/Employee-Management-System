@@ -1,6 +1,7 @@
 package model.Core;
 
 import model.Connection.ConnectionUsers;
+import model.Core.Account;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -48,7 +49,7 @@ public class Login {
 
         Boolean ret = checkUser(user);
         if(ret){
-            user.logIn();
+            this.user.logIn();
         }
         Boolean check = confirmLogin();
         return check;
@@ -61,5 +62,9 @@ public class Login {
             this.successfulLogin = false;
             this.correctUserPass = false;
         }
+    }
+
+    public Boolean success(){
+        return successfulLogin && correctUserPass && user.getLoggedIn();
     }
 }

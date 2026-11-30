@@ -1,5 +1,6 @@
 package model.Core;
 
+import model.EmployeeAndDepartment.Department;
 import model.EmployeeAndDepartment.Employee;
 
 import java.util.ArrayList;
@@ -24,7 +25,7 @@ public class searchEmployee {
         return result;
     }
 
-    public static ArrayList<Employee> search(ArrayList<Employee>employees,Departments dep){
+    public static ArrayList<Employee> search(ArrayList<Employee>employees,Department dep){
         ArrayList<Employee> res=new ArrayList<Employee>();
 
         for (Employee emp:employees){
