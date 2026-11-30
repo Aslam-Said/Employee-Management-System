@@ -9,7 +9,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <VBox prefWidth="283.0" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UpdateController">
    <opaqueInsets>
       <Insets top="10.0" />
@@ -18,7 +17,7 @@
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
    <children>
-      <Label text="Update Employee">
+      <Label styleClass="title-label" text="Update Employee">
          <font>
             <Font name="System Bold" size="20.0" />
          </font>
@@ -35,7 +34,7 @@
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
          </columnResizePolicy>
       </TableView>
-      <Label fx:id="errorLabel" text="Please select an Employee" textFill="#ee0909" wrapText="true" />
+      <Label fx:id="errorLabel" styleClass="error-label" text="Please select an Employee" textFill="#ee0909" wrapText="true" />
       <HBox alignment="BOTTOM_RIGHT" prefHeight="30.0" prefWidth="30.0">
          <children>
             <Button fx:id="updateButton" mnemonicParsing="false" onAction="#onUpdateClicked" text="Update" />

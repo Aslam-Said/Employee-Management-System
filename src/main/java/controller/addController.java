@@ -67,8 +67,8 @@ public class addController {
 
     private Label createError(String s){
         Label err = new Label();
-        err.setTextFill(Color.CRIMSON);
         err.setText(s);
+        err.getStyleClass().add("error-label");
         err.setWrapText(true);
         err.setVisible(false);
         err.setManaged(false);

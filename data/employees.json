@@ -1,31 +1,16 @@
 [ {
-  "empClass" : "FullTime",
-  "department" : {
-    "departmentName" : "IT",
-    "departmentID" : 1,
-    "employees" : [ ]
-  },
-  "monthlySalary" : 44444.0,
-  "monthlyBonus" : 44444.0,
-  "name" : "omar",
-  "id" : 1,
-  "type" : "FullTime",
-  "gender" : "Male",
-  "salary" : 88888.0,
-  "age" : 25
-}, {
-  "empClass" : "FullTime",
+  "empClass" : "PartTime",
   "department" : {
     "departmentName" : "HUMAN_RESOURCES",
     "departmentID" : 2,
     "employees" : [ ]
   },
-  "monthlySalary" : 24387.0,
-  "monthlyBonus" : 4324.0,
-  "name" : "mohamed",
-  "id" : 2,
-  "type" : "FullTime",
-  "gender" : "Male",
-  "salary" : 28711.0,
-  "age" : 22
+  "hourlyRate" : 24.0,
+  "hoursWorked" : 11.0,
+  "name" : "Omar ashour",
+  "id" : 1,
+  "type" : "PartTime",
+  "salary" : 264.0,
+  "age" : 22,
+  "gender" : "Male"
 } ]

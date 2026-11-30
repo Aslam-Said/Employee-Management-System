@@ -170,7 +170,7 @@ public class ViewController {
         confirm.setTitle("Confirm Deletion");
         confirm.setHeaderText(null);
         confirm.setContentText(DeleteEmployee.confirmationMessage(selected));
-
+        confirm.getDialogPane().getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
