@@ -19,6 +19,7 @@ public class Manager {
     private ArrayList<Employee> employees;
     private Department[] dep;
     private static Manager manager;
+    private Employee updatingEmployee;
 
     private Manager() throws IOException {
         this.connection = new ConnectionEmployees();
@@ -42,6 +43,14 @@ public class Manager {
         this.login = new Login();
         this.user = null;
 
+    }
+
+    public void setUpdatingEmployee(Employee updatingEmployee) {
+        this.updatingEmployee = updatingEmployee;
+    }
+
+    public Employee getUpdatingEmployee() {
+        return updatingEmployee;
     }
 
     public static Manager getInstance() throws IOException {
@@ -85,7 +94,7 @@ public class Manager {
                 throw new IllegalArgumentException(e.getMessage());
             }
         }
-
+        updatingEmployee = null;
         connection.write(employees);
     }
 
@@ -103,5 +112,7 @@ public class Manager {
 
         return true;
     }
+
+    public ArrayList<Employee> getEmployees(){return employees;}
 
 }
