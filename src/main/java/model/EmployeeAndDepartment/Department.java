@@ -30,6 +30,10 @@ public class Department {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return departmentName.toString();
+    }
     public boolean removeEmployee(Employee employee) {
         return employees.remove(employee);
     }

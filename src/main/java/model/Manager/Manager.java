@@ -2,6 +2,7 @@ package model.Manager;
 
 import model.Connection.ConnectionEmployees;
 import model.Core.Account;
+import model.Core.DeleteEmployee;
 import model.Core.Login;
 import model.Core.searchEmployee;
 import model.EmployeeAndDepartment.*;
@@ -115,4 +116,31 @@ public class Manager {
 
     public ArrayList<Employee> getEmployees(){return employees;}
 
+    public boolean deleteUser(int id) throws IOException {
+        boolean removed = DeleteEmployee.delete(employees, id);
+        if (removed) {
+            connection.write(employees);
+        }
+        return removed;
+    }
+
+    public ArrayList<Employee> searchEmployees(String query, String departmentName) {
+
+        ArrayList<Employee> result = searchEmployee.search(employees, query);
+
+        if (departmentName != null && !departmentName.equals("All departments")) {
+            Department selectedDep = null;
+            for (Department d : dep) {
+                if (d.toString().equals(departmentName)) {
+                    selectedDep = d;
+                    break;
+                }
+            }
+            if (selectedDep != null) {
+                result = searchEmployee.search(result, selectedDep);
+            }
+        }
+
+        return result;
+    }
 }

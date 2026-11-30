@@ -12,15 +12,12 @@
       <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Home" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Departments" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showAdd" prefWidth="100.0" text="Add" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Update" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showView" prefWidth="100.0" text="View" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Delete" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Search" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Logout">
                <VBox.margin>
-                  <Insets top="250.0" />
+                  <Insets top="350.0" />
                </VBox.margin>
             </Button>
          </children>
