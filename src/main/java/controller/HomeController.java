@@ -26,4 +26,9 @@ public class HomeController {
         c.setManger(Manager.getInstance());
     }
 
+    public void showView()throws IOException{
+        ViewController v=loadPage("/view/View.fxml");
+
+    }
+
 }

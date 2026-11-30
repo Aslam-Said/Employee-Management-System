@@ -15,7 +15,7 @@
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Departments" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showAdd" prefWidth="100.0" text="Add" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Update" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="View" />
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showView" prefWidth="100.0" text="View" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Delete" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Search" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Logout">

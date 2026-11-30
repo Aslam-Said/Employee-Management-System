@@ -212,7 +212,7 @@ public class addController {
     }
 
     public void holdAdd() throws IOException {
-            System.out.println("Add clicked! manger = " + manger);
+
             clearError();
             String Name=FullNameField.getText();
             Boolean parseError=false;
@@ -284,7 +284,7 @@ public class addController {
 
             }
             catch (validationException e ) {
-                System.out.println("Validation errors: " + e.getErrors());
+
                 Map<String,String>errors=e.getErrors();
                 for(String error:errors.keySet()){
                     Label s=errorLabel.get(error);

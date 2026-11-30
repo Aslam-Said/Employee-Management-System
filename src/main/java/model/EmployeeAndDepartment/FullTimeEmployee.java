@@ -4,6 +4,7 @@ public class FullTimeEmployee extends Employee{
     private double MonthlySalary;
     private double MonthlyBonus;
 
+    public FullTimeEmployee() {};
     public FullTimeEmployee( gender Gender, type Type, int age, Department department,
                             String name, double monthlyBonus, double monthlySalary) {
         super(Gender, Type, age, department, name);
