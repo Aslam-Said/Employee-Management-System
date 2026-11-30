@@ -2,7 +2,8 @@ package model.Connection;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import model.Employee;
+import model.EmployeeAndDepartment.Employee;
+import model.Core.Account;
 
 import java.io.IOException;
 import java.nio.file.Files;

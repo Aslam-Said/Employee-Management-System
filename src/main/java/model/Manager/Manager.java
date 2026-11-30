@@ -55,13 +55,14 @@ public class Manager {
         else return false;
     }
 
-    public String loginButtonAction(String username , String password){
+    public Boolean loginButtonAction(String username , String password){
         enterUserPass(username , password);
         attemptLogin();
-        return login.showMessage();
+        if(login.success())return true;
+        else return false;
     }
 
-    public void updateUser(Employee employee , String name , int age , double x , double y){
+    public void updateUser(Employee employee , String name , int age , double x , double y) throws IOException{
         if(employee.getType() == Employee.type.FullTime){
             try {
                 update(employee,name , age , x , y);
@@ -77,6 +78,8 @@ public class Manager {
                 throw new IllegalArgumentException(e.getMessage());
             }
         }
+
+        connection.write(employees);
     }
 
     public Boolean addUser(Employee.gender gender, Employee.type type, int Age, DepartmentName department,
