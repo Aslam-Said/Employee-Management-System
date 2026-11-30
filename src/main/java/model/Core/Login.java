@@ -49,7 +49,7 @@ public class Login {
 
         Boolean ret = checkUser(user);
         if(ret){
-            user.logIn();
+            this.user.logIn();
         }
         Boolean check = confirmLogin();
         return check;
