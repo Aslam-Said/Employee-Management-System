@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" styleClass="card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.UpdateFormController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   <children>
+
+      <!-- Full Name (editable) -->
+      <VBox spacing="5.0">
+         <children>
+            <Label text="Full Name">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <HBox spacing="20.0">
+               <children>
+                  <TextField fx:id="FullNameField" promptText="Full Name" HBox.hgrow="ALWAYS" />
+               </children>
+            </HBox>
+            <Label fx:id="NameErrorLabel" styleClass="error-label" text="Invalid Name" textFill="RED" visible="false" wrapText="true">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+
+      <!-- Age (editable) and Gender (locked) -->
+      <HBox spacing="20.0">
+         <children>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Age">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="ageField" maxWidth="-Infinity" prefWidth="300.0" promptText="Enter Age" />
+                  <Label fx:id="AgeErrorLabel" styleClass="error-label" text="Invalid Age: must be greater than zero" textFill="#f20202" visible="false" wrapText="true">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Gender">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="GenderCombo" disable="true" maxWidth="1.7976931348623157E308" prefWidth="250.0" promptText="Select Gender" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Department and Type (both locked) -->
+      <HBox spacing="20.0">
+         <children>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Department">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="DepartmentCombo" disable="true" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Department" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Type">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <ComboBox fx:id="TypeCombo" disable="true" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Type" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Full-time group: Salary + Bonus (controller shows only one of the two groups) -->
+      <HBox fx:id="fullTimeBox" spacing="20.0">
+         <children>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Salary">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="salaryField" promptText="Enter Salary" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Bonus">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="bonusField" promptText="Enter Bonus" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Part-time group: Hours + Rate -->
+      <HBox fx:id="partTimeBox" spacing="20.0">
+         <children>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Hours">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="hoursField" promptText="Enter Hours" />
+               </children>
+            </VBox>
+            <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Rate">
+                     <font>
+                        <Font name="System Bold" size="13.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="rateField" promptText="Enter Rate" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Total Salary (read-only, calculated) -->
+      <VBox spacing="5.0">
+         <children>
+            <Label text="Total Salary">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+            </Label>
+            <TextField fx:id="totalSalaryField" editable="false" promptText="Calculated automatically" />
+         </children>
+      </VBox>
+
+      <!-- Spacer: pushes the button row to the bottom -->
+      <Region VBox.vgrow="ALWAYS" />
+
+      <!-- Save button, bottom-right -->
+      <HBox alignment="BOTTOM_RIGHT">
+         <children>
+            <Button fx:id="saveButton" mnemonicParsing="false" onAction="#onSaveClicked" text="Save Changes">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+</VBox>

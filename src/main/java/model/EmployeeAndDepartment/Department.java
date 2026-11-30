@@ -6,8 +6,10 @@ import java.util.ArrayList;
 public class Department {
 
     private DepartmentName departmentName;
-    private final int departmentID;
+    private int departmentID;
     private ArrayList<Employee> employees = new ArrayList<>();
+
+    public Department(){}
 
     public Department(DepartmentName departmentName, int departmentID) {
         this.departmentName = departmentName;
@@ -30,6 +32,10 @@ public class Department {
         return true;
     }
 
+    @Override
+    public String toString() {
+        return departmentName.toString();
+    }
     public boolean removeEmployee(Employee employee) {
         return employees.remove(employee);
     }

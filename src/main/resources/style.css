@@ -1,0 +1,96 @@
+/* ============================================================
+   ألوان المشروع: غيّرها من هنا بس
+   ============================================================ */
+.root {
+    -app-bg:         #0a0a0a;
+    -app-surface:    #161616;
+    -app-surface-2:  #222222;
+    -app-border:     #333333;
+    -app-red:        #dc2626;
+    -app-red-dark:   #b91c1c;
+    -app-text:       #f5f5f5;
+    -app-muted:      #a3a3a3;
+
+    /* بيخلوا عناصر JavaFX الجاهزة (ComboBox, DatePicker, Scrollbar...) داكنة تلقائي */
+    -fx-base: #161616;
+    -fx-control-inner-background: #1e1e1e;
+    -fx-accent: -app-red;
+    -fx-focus-color: -app-red;
+    -fx-faint-focus-color: transparent;
+
+    -fx-background-color: -app-bg;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 14px;
+}
+
+/* ===== النصوص ===== */
+.label { -fx-text-fill: -app-text; }
+.title-label {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+.subtitle-label { -fx-text-fill: -app-muted; }
+.error-label    { -fx-text-fill: #f87171; }
+
+/* ===== الأزرار ===== */
+.button {
+    -fx-background-color: -app-red;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+}
+.button:hover    { -fx-background-color: -app-red-dark; }
+.button:pressed  { -fx-background-color: #991b1b; }
+.button:disabled { -fx-opacity: 0.5; }
+
+.secondary-button {
+    -fx-background-color: -app-surface-2;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+}
+.secondary-button:hover { -fx-background-color: #2e2e2e; }
+
+.danger-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-red;
+    -fx-border-radius: 8;
+    -fx-text-fill: -app-red;
+}
+.danger-button:hover { -fx-background-color: -app-red; -fx-text-fill: white; }
+
+/* ===== الحقول ===== */
+.text-field, .password-field {
+    -fx-background-color: -app-surface-2;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #737373;
+    -fx-background-radius: 8;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-padding: 9 12;
+}
+.text-field:focused, .password-field:focused { -fx-border-color: -app-red; }
+
+/* ===== القوائم المنسدلة (ComboBox) ===== */
+.combo-box, .combo-box-popup .list-view {
+    -fx-background-color: -app-surface-2;
+    -fx-border-color: -app-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+.combo-box .list-cell {
+    -fx-text-fill: white;
+}
+.combo-box-popup .list-cell {
+    -fx-background-color: -app-surface-2;
+    -fx-text-fill: white;
+}
+.combo-box-popup .list-cell:hover,
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: -app-red;}

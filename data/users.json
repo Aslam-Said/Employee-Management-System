@@ -1,0 +1,13 @@
+[ {
+  "username" : "yara",
+  "password" : "yara2010",
+  "loggedIn" : false
+}, {
+  "username" : "ashour",
+  "password" : "ashour123",
+  "loggedIn" : false
+}, {
+  "username" : "kimo",
+  "password" : "kimo123",
+  "loggedIn" : false
+} ]

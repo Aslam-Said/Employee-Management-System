@@ -1,0 +1,181 @@
+[ {
+  "empClass" : "PartTime",
+  "department" : {
+    "departmentName" : "FINANCE",
+    "departmentID" : 3,
+    "employees" : [ ]
+  },
+  "hourlyRate" : 234.0,
+  "hoursWorked" : 3244.0,
+  "name" : "mariam",
+  "id" : 2,
+  "type" : "PartTime",
+  "gender" : "Female",
+  "salary" : 759096.0,
+  "age" : 34
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "HUMAN_RESOURCES",
+    "departmentID" : 2,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 1200000.0,
+  "monthlyBonus" : 200000.0,
+  "name" : "islam",
+  "id" : 3,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 1400000.0,
+  "age" : 12
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "MARKETING",
+    "departmentID" : 4,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 1000000.0,
+  "monthlyBonus" : 2000.0,
+  "name" : "amr",
+  "id" : 5,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 1002000.0,
+  "age" : 18
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "IT",
+    "departmentID" : 1,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 21342.0,
+  "monthlyBonus" : 6765.0,
+  "name" : "yara",
+  "id" : 6,
+  "type" : "FullTime",
+  "gender" : "Female",
+  "salary" : 28107.0,
+  "age" : 26
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "FINANCE",
+    "departmentID" : 3,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 2.34242433E8,
+  "monthlyBonus" : 23424.0,
+  "name" : "hamada farouk",
+  "id" : 7,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 2.34265857E8,
+  "age" : 56
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "MARKETING",
+    "departmentID" : 4,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 2000000.0,
+  "monthlyBonus" : 150000.0,
+  "name" : "steve jobs",
+  "id" : 8,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 2150000.0,
+  "age" : 100
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "IT",
+    "departmentID" : 1,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 6999.0,
+  "monthlyBonus" : 1.0,
+  "name" : "claude",
+  "id" : 10,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 7000.0,
+  "age" : 4
+}, {
+  "empClass" : "PartTime",
+  "department" : {
+    "departmentName" : "HUMAN_RESOURCES",
+    "departmentID" : 2,
+    "employees" : [ ]
+  },
+  "hourlyRate" : 12.0,
+  "hoursWorked" : 1.0,
+  "name" : "yehia",
+  "id" : 11,
+  "type" : "PartTime",
+  "gender" : "Male",
+  "salary" : 12.0,
+  "age" : 4
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "IT",
+    "departmentID" : 1,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 234.0,
+  "monthlyBonus" : 2342.0,
+  "name" : "ashraf",
+  "id" : 12,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 2576.0,
+  "age" : 21
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "FINANCE",
+    "departmentID" : 3,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 1.0,
+  "monthlyBonus" : 1.0,
+  "name" : "ibrahim",
+  "id" : 14,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 2.0,
+  "age" : 132
+}, {
+  "empClass" : "PartTime",
+  "department" : {
+    "departmentName" : "SALES",
+    "departmentID" : 5,
+    "employees" : [ ]
+  },
+  "hourlyRate" : 234.0,
+  "hoursWorked" : 242.0,
+  "name" : "islam abdelmaksoud",
+  "id" : 15,
+  "type" : "PartTime",
+  "gender" : "Male",
+  "salary" : 56628.0,
+  "age" : 12
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "HUMAN_RESOURCES",
+    "departmentID" : 2,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 234234.0,
+  "monthlyBonus" : 23423.0,
+  "name" : "ahmed",
+  "id" : 16,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 257657.0,
+  "age" : 34
+} ]

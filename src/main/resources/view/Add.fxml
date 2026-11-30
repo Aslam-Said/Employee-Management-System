@@ -9,8 +9,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<VBox minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<VBox minHeight="-Infinity" minWidth="-Infinity" spacing="10.0" styleClass="card" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.addController">
    <padding>
       <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
    </padding>
@@ -27,7 +26,7 @@
                   <TextField fx:id="FullNameField" promptText="Full Name" HBox.hgrow="ALWAYS" />
                </children>
             </HBox>
-            <Label fx:id="NameErrorLabel" text="Invaild Name" textFill="RED" visible="false" wrapText="true">
+            <Label fx:id="NameErrorLabel" styleClass="error-label" text="Invaild Name" textFill="RED" visible="false" wrapText="true">
                <font>
                   <Font size="13.0" />
                </font>
@@ -44,7 +43,7 @@
                      </font>
                   </Label>
                   <TextField fx:id="ageField" maxWidth="-Infinity" prefWidth="300.0" promptText="Enter Age" />
-                  <Label fx:id="AgeErrorLabel" text="Invaild Age: must greater than zero" textFill="#f20202" visible="false" wrapText="true">
+                  <Label fx:id="AgeErrorLabel" styleClass="error-label" text="Invaild Age: must greater than zero" textFill="#f20202" visible="false" wrapText="true">
                      <font>
                         <Font size="13.0" />
                      </font>
@@ -59,6 +58,11 @@
                      </font>
                   </Label>
                   <ComboBox fx:id="GenderCombo" maxWidth="1.7976931348623157E308" prefWidth="250.0" promptText="Select Gender" />
+                  <Label fx:id="GenderErrorLabel" styleClass="error-label" text="Gender Section must be Selected" textFill="#fc0202" visible="false" wrapText="true">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
                </children>
             </VBox>
          </children>
@@ -73,6 +77,11 @@
                      </font>
                   </Label>
                   <ComboBox fx:id="DepartmentCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Department" />
+                  <Label fx:id="DepartmentErrorLabel" styleClass="error-label" text="Department Section must be Selected" textFill="#fa0505" visible="false">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
                </children>
             </VBox>
             <VBox spacing="5.0" HBox.hgrow="ALWAYS">
@@ -83,14 +92,19 @@
                      </font>
                   </Label>
                   <ComboBox fx:id="TypeCombo" maxWidth="1.7976931348623157E308" prefWidth="130.0" promptText="Select Type" />
+                  <Label fx:id="TypeErrorLabel" styleClass="error-label" text="Type Section must be Selected" textFill="#fa0303" visible="false" wrapText="true">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Label>
                </children>
             </VBox>
          </children>
       </HBox>
-      <VBox fx:id="dynamicFieldBox" spacing="10.0" VBox.vgrow="ALWAYS" />
+      <VBox fx:id="dynamicFieldsBox" spacing="10.0" VBox.vgrow="ALWAYS" />
       <HBox alignment="BOTTOM_RIGHT">
          <children>
-            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" text="Add">
+            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" onAction="#holdAdd" text="Add">
                <font>
                   <Font size="13.0" />
                </font>

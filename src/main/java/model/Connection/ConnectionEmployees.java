@@ -1,5 +1,6 @@
 package model.Connection;
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
 import model.EmployeeAndDepartment.Employee;
@@ -15,7 +16,9 @@ public class ConnectionEmployees {
 
     public ConnectionEmployees() throws IOException {
 
-        this.mapper = new ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT);
+        this.mapper = new ObjectMapper()
+                .enable(SerializationFeature.INDENT_OUTPUT)
+                .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
 
         Path folder = Path.of("data");
 
@@ -29,13 +32,14 @@ public class ConnectionEmployees {
 
     public ArrayList<Employee> read() throws IOException {
         if (Files.notExists(databaseFile) || Files.size(databaseFile) == 0) {
-            return new ArrayList<>();
+            return new ArrayList<Employee>();
         }
         return mapper.readValue(databaseFile.toFile(), new TypeReference<ArrayList<Employee>>() {});
     }
 
     public void write(ArrayList<Employee> employees) throws IOException {
-        mapper.writeValue(databaseFile.toFile(), employees);
+        mapper.writerFor(new TypeReference<ArrayList<Employee>>() {})
+                .writeValue(databaseFile.toFile(), employees);
     }
 
 }
