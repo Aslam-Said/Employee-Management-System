@@ -1,12 +1,14 @@
 package model.Manager;
 
 import model.Connection.ConnectionEmployees;
+import model.Core.Account;
 import model.Core.Login;
 import model.Core.searchEmployee;
 import model.EmployeeAndDepartment.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Map;
 
 import static model.Core.Update.update;
 
@@ -78,21 +80,18 @@ public class Manager {
     }
 
     public Boolean addUser(Employee.gender gender, Employee.type type, int Age, DepartmentName department,
-                           String Name,double monthly, double bonus){
-        try {
-            Employee employee;
-            if(type== Employee.type.FullTime){
-                employee=new FullTimeEmployee(gender,type,Age,dep[department.ordinal()],Name,bonus,monthly);
-            }
-            else
-                employee= new PartTimeEmployee(gender,Age,dep[department.ordinal()],Name,monthly,bonus);
-        }
-        catch (validationException e){
+                           String Name,double monthly, double bonus) throws IOException {
 
+        Employee employee;
+        if (type == Employee.type.FullTime) {
+            employee = new FullTimeEmployee(gender, type, Age, dep[department.ordinal()], Name, bonus, monthly);
+        } else
+            employee = new PartTimeEmployee(gender, Age, dep[department.ordinal()], Name, monthly, bonus);
+        employees.add(employee);
 
+        connection.write(employees);
 
-        }
-
+        return true;
     }
 
 }

@@ -35,10 +35,15 @@ public abstract class Employee {
 
     public Employee( gender gender, type Type,
                     int age, Department department, String name) {
+        if(Gender==null)
+            errors.put("Gender","Gender section is not selected");
+        else
+            this.Gender = gender;
 
-        this.Gender = gender;
-
-        this.Type = Type;
+        if(Type==null)
+            errors.put("Type","Type section is not selected");
+        else
+            this.Type = Type;
 
         if(age<=0) {
             errors.put("Age","Invaild Age: it must be greater than zero");
@@ -46,10 +51,18 @@ public abstract class Employee {
         else
             this.Age=age;
 
-        this.department = department;  // we don't need a validation we constract it with dropbox
-        if(name.isBlank())
+        if(department==null)
+
+            errors.put("Department","Department section must be selected");
+        else
+
+            this.department = department;
+
+        if(name.trim().isEmpty())
             errors.put("Name","You must filled this section");
-        Name = name;
+        else
+
+            Name = name;
 
         cnt++;
 

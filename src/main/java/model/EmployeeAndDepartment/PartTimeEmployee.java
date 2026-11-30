@@ -8,15 +8,23 @@ public class PartTimeEmployee extends Employee {
 
     public PartTimeEmployee(gender Gender, int age, Department department, String name, double hourlyRate, double hoursWorked) {
         super( Gender, type.PartTime, age, department, name);
-        this.hourlyRate = hourlyRate;
-        this.hoursWorked = hoursWorked;
+
+        if(hourlyRate<=0)
+            errors.put("HourlyRate","Invalid HourRate");
+        else
+            this.hourlyRate = hourlyRate;
+
+        if(hoursWorked<=0)
+            errors.put("HoursWorked","Invalid HourWorked");
+        else
+            this.hoursWorked = hoursWorked;
         if (!errors.isEmpty()) {
             throw new validationException(errors);
         }
         this.Salary=computeSalary(hourlyRate,hoursWorked);
     }
 
-    private static double computeSalary(double hourlyRate, double hoursWorked) {
+    public static double computeSalary(double hourlyRate, double hoursWorked) {
         Map<String, String> errors = new HashMap<>();
         if (hourlyRate <= 0)
             errors.put("Hourly Rate", "Invalid Hourly Rate: it must be greater than zero");
