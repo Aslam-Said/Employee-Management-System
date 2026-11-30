@@ -39,7 +39,9 @@ public class HomeController {
     }
 
     public void showHome()throws IOException{
-        HomeController h =loadPage("/view/Home.fxml");
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Home.fxml"));
+        Parent root = loader.load();
+        contentPane.getScene().setRoot(root);
     }
 
     public void logoutButton() throws IOException {

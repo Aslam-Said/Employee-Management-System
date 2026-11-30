@@ -31,21 +31,6 @@
 }, {
   "empClass" : "FullTime",
   "department" : {
-    "departmentName" : "SALES",
-    "departmentID" : 5,
-    "employees" : [ ]
-  },
-  "monthlySalary" : 200.0,
-  "monthlyBonus" : 120.0,
-  "name" : "aslam",
-  "id" : 4,
-  "type" : "FullTime",
-  "gender" : "Male",
-  "salary" : 320.0,
-  "age" : 22
-}, {
-  "empClass" : "FullTime",
-  "department" : {
     "departmentName" : "MARKETING",
     "departmentID" : 4,
     "employees" : [ ]
@@ -110,13 +95,13 @@
     "departmentID" : 1,
     "employees" : [ ]
   },
-  "monthlySalary" : 999.0,
+  "monthlySalary" : 6999.0,
   "monthlyBonus" : 1.0,
   "name" : "claude",
   "id" : 10,
   "type" : "FullTime",
   "gender" : "Male",
-  "salary" : 1000.0,
+  "salary" : 7000.0,
   "age" : 4
 }, {
   "empClass" : "PartTime",
@@ -148,4 +133,49 @@
   "gender" : "Male",
   "salary" : 2576.0,
   "age" : 21
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "FINANCE",
+    "departmentID" : 3,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 1.0,
+  "monthlyBonus" : 1.0,
+  "name" : "ibrahim",
+  "id" : 14,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 2.0,
+  "age" : 132
+}, {
+  "empClass" : "PartTime",
+  "department" : {
+    "departmentName" : "SALES",
+    "departmentID" : 5,
+    "employees" : [ ]
+  },
+  "hourlyRate" : 234.0,
+  "hoursWorked" : 242.0,
+  "name" : "islam abdelmaksoud",
+  "id" : 15,
+  "type" : "PartTime",
+  "gender" : "Male",
+  "salary" : 56628.0,
+  "age" : 12
+}, {
+  "empClass" : "FullTime",
+  "department" : {
+    "departmentName" : "HUMAN_RESOURCES",
+    "departmentID" : 2,
+    "employees" : [ ]
+  },
+  "monthlySalary" : 234234.0,
+  "monthlyBonus" : 23423.0,
+  "name" : "ahmed",
+  "id" : 16,
+  "type" : "FullTime",
+  "gender" : "Male",
+  "salary" : 257657.0,
+  "age" : 34
 } ]

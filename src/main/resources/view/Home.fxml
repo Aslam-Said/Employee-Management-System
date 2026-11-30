@@ -9,13 +9,13 @@
 
 <BorderPane fx:id="contentPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HomeController">
    <left>
-      <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" styleClass="sidebar" BorderPane.alignment="CENTER">
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="15.0" BorderPane.alignment="CENTER">
          <children>
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" styleClass="sidebar-button" text="Home" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showAdd" prefWidth="100.0" styleClass="sidebar-button" text="Add" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showUpdate" prefWidth="100.0" styleClass="sidebar-button" text="Update" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showView" prefWidth="100.0" styleClass="sidebar-button" text="View" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#logoutButton" prefWidth="100.0" styleClass="sidebar-button" text="Logout">
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showHome" prefWidth="100.0" text="Home" />
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showAdd" prefWidth="100.0" text="Add" />
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showUpdate" prefWidth="100.0" text="Update" />
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showView" prefWidth="100.0" text="View" />
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#logoutButton" prefWidth="100.0" text="Logout">
                <VBox.margin>
                   <Insets top="350.0" />
                </VBox.margin>
@@ -27,7 +27,7 @@
       </VBox>
    </left>
    <center>
-      <Label prefHeight="153.0" prefWidth="297.0" text="Welcome To Our System" textFill="#180101" BorderPane.alignment="CENTER">
+      <Label prefHeight="153.0" prefWidth="337.0" text="Welcome To Our System" textFill="#180101" BorderPane.alignment="CENTER">
          <font>
             <Font name="System Bold" size="25.0" />
          </font>
