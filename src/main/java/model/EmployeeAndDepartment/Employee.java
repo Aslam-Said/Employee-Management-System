@@ -2,6 +2,20 @@ package model.EmployeeAndDepartment;
 
 import java.util.HashMap;
 import java.util.Map;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import java.util.HashMap;
+import java.util.Map;
+
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.NAME,
+        include = JsonTypeInfo.As.PROPERTY,
+        property = "empClass"
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = FullTimeEmployee.class, name = "FullTime"),
+        @JsonSubTypes.Type(value = PartTimeEmployee.class, name = "PartTime")
+})
 
 public abstract class Employee {
 
@@ -33,9 +47,11 @@ public abstract class Employee {
 
     protected Map<String,String>errors=new HashMap<>();
 
+    public Employee(){};
+
     public Employee( gender gender, type Type,
                     int age, Department department, String name) {
-        if(Gender==null)
+        if(gender==null)
             errors.put("Gender","Gender section is not selected");
         else
             this.Gender = gender;

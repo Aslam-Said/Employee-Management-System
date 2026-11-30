@@ -101,10 +101,10 @@
             </VBox>
          </children>
       </HBox>
-      <VBox fx:id="dynamicFieldBox" spacing="10.0" VBox.vgrow="ALWAYS" />
+      <VBox fx:id="dynamicFieldsBox" spacing="10.0" VBox.vgrow="ALWAYS" />
       <HBox alignment="BOTTOM_RIGHT">
          <children>
-            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" text="Add">
+            <Button alignment="BOTTOM_RIGHT" mnemonicParsing="false" onAction="#holdAdd" text="Add">
                <font>
                   <Font size="13.0" />
                </font>

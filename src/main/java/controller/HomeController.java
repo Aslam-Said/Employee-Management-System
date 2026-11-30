@@ -31,4 +31,9 @@ public class HomeController {
         c.setH(this);
     }
 
+    public void showView()throws IOException{
+        ViewController v=loadPage("/view/View.fxml");
+
+    }
+
 }

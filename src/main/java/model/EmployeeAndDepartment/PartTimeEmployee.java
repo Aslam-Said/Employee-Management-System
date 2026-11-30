@@ -6,6 +6,8 @@ public class PartTimeEmployee extends Employee {
     private double hourlyRate;
     private double hoursWorked;
 
+    public PartTimeEmployee() {};
+
     public PartTimeEmployee(gender Gender, int age, Department department, String name, double hourlyRate, double hoursWorked) {
         super( Gender, type.PartTime, age, department, name);
 
