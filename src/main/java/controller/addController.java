@@ -217,6 +217,11 @@ public class addController {
             String Name=FullNameField.getText();
             Boolean parseError=false;
             int Age = 0;
+            if(Name.isBlank()){
+                NameErrorLabel.setVisible(true);
+                NameErrorLabel.setManaged(true);
+                parseError=true;
+            }
             try {
                 Age = Integer.parseInt(ageField.getText().trim());
             } catch (NumberFormatException e) {
@@ -289,6 +294,7 @@ public class addController {
                 for(String error:errors.keySet()){
                     Label s=errorLabel.get(error);
                     if(s!=null){
+                        s.setText(errors.get(error));
                         s.setVisible(true);
                         s.setManaged(true);
                     }

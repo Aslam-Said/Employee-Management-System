@@ -74,7 +74,7 @@ public abstract class Employee {
 
             this.department = department;
 
-        if(name.trim().isEmpty())
+        if(name.isBlank())
             errors.put("Name","You must filled this section");
         else
 
