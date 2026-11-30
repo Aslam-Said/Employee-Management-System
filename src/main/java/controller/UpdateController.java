@@ -17,6 +17,7 @@ import java.util.List;
 
 public class UpdateController {
 
+    private HomeController h;
     @FXML
     private TableView<Employee> employeeTable;
 
@@ -71,6 +72,10 @@ public class UpdateController {
 
     }
 
+    public void setH(HomeController h) {
+        this.h = h;
+    }
+
     private String formatDepartment(Department department) {
         if(department == null)return "";
         if(department.getDepartmentID() == 1)return "IT";
@@ -98,5 +103,6 @@ public class UpdateController {
 
         errorLabel.setVisible(false);
         Manager.getInstance().setUpdatingEmployee(selected);
+        UpdateFormController c = h.loadPage("/view/Update.fxml");
     }
 }

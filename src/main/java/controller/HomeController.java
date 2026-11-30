@@ -14,7 +14,7 @@ public class HomeController {
     @FXML
     private BorderPane contentPane;
 
-    private <T> T loadPage(String path) throws IOException {
+    public <T> T loadPage(String path) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
         Node page = loader.load();
         contentPane.setCenter(page);
@@ -24,6 +24,11 @@ public class HomeController {
     public  void showAdd() throws IOException {
         addController c=loadPage("/view/Add.fxml");
         c.setManger(Manager.getInstance());
+    }
+
+    public void showUpdate() throws IOException {
+        UpdateController c = loadPage("/view/Update.fxml");
+        c.setH(this);
     }
 
 }
