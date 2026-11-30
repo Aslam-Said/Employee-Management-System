@@ -103,6 +103,7 @@ public class UpdateController {
 
         errorLabel.setVisible(false);
         Manager.getInstance().setUpdatingEmployee(selected);
-        UpdateFormController c = h.loadPage("/view/Update.fxml");
+        UpdateFormController c = h.loadPage("/view/UpdateForm.fxml");
+        c.setH(h);
     }
 }

@@ -119,7 +119,9 @@ public class UpdateFormController {
         TypeCombo.setValue(type);
     }
 
-
+    public void setH(HomeController h) {
+        this.h = h;
+    }
 
     private String formatDepartment(Department department) {
         if(department == null)return "";

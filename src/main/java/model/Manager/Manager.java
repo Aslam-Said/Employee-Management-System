@@ -33,11 +33,26 @@ public class Manager {
         this.dep[4] = new Department(DepartmentName.SALES , i++);
 
         for(Employee e : employees){
-            if(e.getDepartment().getDepartmentID() == 1)e.setDepartment(dep[0]);
-            else if(e.getDepartment().getDepartmentID() == 2)e.setDepartment(dep[1]);
-            else if(e.getDepartment().getDepartmentID() == 3)e.setDepartment(dep[2]);
-            else if(e.getDepartment().getDepartmentID() == 4)e.setDepartment(dep[3]);
-            else if(e.getDepartment().getDepartmentID() == 5)e.setDepartment(dep[4]);
+            if(e.getDepartment().getDepartmentID() == 1){
+                e.setDepartment(dep[0]);
+                dep[0].addEmployee(e);
+            }
+            else if(e.getDepartment().getDepartmentID() == 2){
+                e.setDepartment(dep[1]);
+                dep[1].addEmployee(e);
+            }
+            else if(e.getDepartment().getDepartmentID() == 3){
+                e.setDepartment(dep[2]);
+                dep[2].addEmployee(e);
+            }
+            else if(e.getDepartment().getDepartmentID() == 4){
+                e.setDepartment(dep[3]);
+                dep[3].addEmployee(e);
+            }
+            else if(e.getDepartment().getDepartmentID() == 5){
+                e.setDepartment(dep[4]);
+                dep[4].addEmployee(e);
+            }
         }
 
         this.login = new Login();
