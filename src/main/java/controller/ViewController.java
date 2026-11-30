@@ -6,18 +6,14 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.geometry.Side;
+import javafx.scene.control.*;
 import model.Core.DeleteEmployee;
 import model.Core.ViewEmployee;
 import model.EmployeeAndDepartment.Employee;
+import model.Manager.Manager;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -63,6 +59,9 @@ public class ViewController {
     private ObservableList<Employee> masterData;
     private FilteredList<Employee> filteredData;
 
+    private Manager manager;
+
+
     @FXML
     public void initialize() {
         // 1. Bind columns to Employee getters & ViewEmployee formatters
@@ -85,6 +84,11 @@ public class ViewController {
         // 4. Populate department ComboBox
         refreshDepartmentFilter();
 
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            applyFilters();
+            showIdSuggestions(newVal);
+        });
+
         // 5. Live search & department filter listeners
         searchField.textProperty().addListener((obs, oldVal, newVal) -> applyFilters());
         departmentFilter.valueProperty().addListener((obs, oldVal, newVal) -> applyFilters());
@@ -93,10 +97,53 @@ public class ViewController {
         deleteButton.disableProperty().bind(employeeTable.getSelectionModel().selectedItemProperty().isNull());
     }
 
+    public void setManager(Manager manager) {
+        this.manager = manager;
+        this.backingList = manager.getEmployees();
+        masterData.setAll(ViewEmployee.viewAll(backingList));
+        refreshDepartmentFilter();
+    }
+
+    private final ContextMenu suggestionsPopup = new ContextMenu();
+
+    private void showIdSuggestions(String query) {
+        if (manager == null || query == null || query.trim().isEmpty()) {
+            suggestionsPopup.hide();
+            return;
+        }
+
+        // بياخد الاقتراحات جاهزة من Manager
+        ArrayList<Employee> matches = manager.searchEmployees(query, "All departments");
+        if (matches.isEmpty()) {
+            suggestionsPopup.hide();
+            return;
+        }
+
+        suggestionsPopup.getItems().clear();
+        for (Employee emp : matches) {
+            MenuItem item = new MenuItem(emp.getId() + " - " + emp.getName());
+            item.setOnAction(e -> {
+                searchField.setText(String.valueOf(emp.getId()));
+                searchField.positionCaret(searchField.getText().length());
+                suggestionsPopup.hide();
+            });
+            suggestionsPopup.getItems().add(item);
+        }
+
+        if (!suggestionsPopup.isShowing()) {
+            suggestionsPopup.show(searchField, Side.BOTTOM, 0, 0);
+        }
+    }
+
+
     private void applyFilters() {
+        if (manager == null) return;
+
         String query = searchField.getText();
         String selectedDept = departmentFilter.getValue();
-        filteredData.setPredicate(emp -> ViewEmployee.matches(emp, query, selectedDept));
+
+        ArrayList<Employee> results = manager.searchEmployees(query, selectedDept);
+        masterData.setAll(results);
     }
 
     private void refreshDepartmentFilter() {
@@ -112,6 +159,8 @@ public class ViewController {
 
     @FXML
     private void handleDelete() {
+        if(manager==null)
+            return;
         Employee selected = employeeTable.getSelectionModel().getSelectedItem();
         if (selected == null) {
             return;
@@ -124,12 +173,15 @@ public class ViewController {
 
         Optional<ButtonType> result = confirm.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
-            boolean removed = DeleteEmployee.delete(backingList, selected.getId());
-            if (removed) {
-                masterData.remove(selected);
-                refreshDepartmentFilter();
-                // TODO: Call your File save method here if you persist changes to disk
+            try {
+                boolean removed = manager.deleteUser(selected.getId());
+                if (removed) {
+                    masterData.remove(selected);
+                    refreshDepartmentFilter();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
             }
         }
+        }
     }
-}
