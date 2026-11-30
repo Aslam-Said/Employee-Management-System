@@ -1,0 +1,41 @@
+/* TextField & ComboBox Inputs */
+.text-field, .combo-box {
+    -fx-background-color: #FFF8E7;
+    -fx-text-fill: #111827;
+    -fx-prompt-text-fill: #6B7280;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-color: #D6C7A9;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 8px;
+    -fx-padding: 6px 10px;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-background-color: #FFFDF7;
+    -fx-border-color: #38BDF8;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(gaussian, rgba(56, 189, 248, 0.45), 10, 0, 0, 0);
+}
+
+/* ComboBox Selected Value & Dropdown List */
+.combo-box .list-cell {
+    -fx-text-fill: #111827;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFF8E7;
+    -fx-border-color: #D6C7A9;
+    -fx-border-radius: 8px;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: #111827;
+    -fx-background-color: #FFF8E7;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #2563EB;
+    -fx-text-fill: #FFFFFF;
+}
