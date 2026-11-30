@@ -35,7 +35,7 @@ public abstract class Employee {
 
     public Employee( gender gender, type Type,
                     int age, Department department, String name) {
-        if(Gender==null)
+        if(gender==null)
             errors.put("Gender","Gender section is not selected");
         else
             this.Gender = gender;

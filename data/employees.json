@@ -1,0 +1,29 @@
+[ {
+  "department" : {
+    "departmentName" : "IT",
+    "departmentID" : 1,
+    "employees" : [ ]
+  },
+  "monthlyBonus" : 2000.0,
+  "monthlySalary" : 10000.0,
+  "name" : "omar",
+  "id" : 1,
+  "type" : "FullTime",
+  "age" : 20,
+  "salary" : 12000.0,
+  "gender" : "Male"
+}, {
+  "department" : {
+    "departmentName" : "IT",
+    "departmentID" : 1,
+    "employees" : [ ]
+  },
+  "monthlyBonus" : 20000.0,
+  "monthlySalary" : 50000.0,
+  "name" : "Mohamed kemo",
+  "id" : 2,
+  "type" : "FullTime",
+  "age" : 21,
+  "salary" : 70000.0,
+  "gender" : "Male"
+} ]

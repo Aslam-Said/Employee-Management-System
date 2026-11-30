@@ -99,21 +99,23 @@ public class addController {
 
     private void updateTotalSalary(){
 
-        Double monthly=Double.parseDouble(MonthlySalaryField.getText().trim());
+        try {
+            double monthly = Double.parseDouble(MonthlySalaryField.getText().trim());
+            double bonus = Double.parseDouble(BonusSalaryField.getText().trim());
 
-        Double bonus=Double.parseDouble(BonusSalaryField.getText().trim());
+            double total = FullTimeEmployee.calculateSalary(monthly, bonus);
 
-        Double total=FullTimeEmployee.calculateSalary(monthly,bonus);
-
-        if(total!=-1){
-            TotalSalaryLabel.setText("Total Salary: "+total);
-            TotalSalaryLabel.setVisible(true);
-            TotalSalaryLabel.setManaged(true);
-        }
-        else{
+            if (total != -1) {
+                TotalSalaryLabel.setText("Total Salary: " + total);
+                TotalSalaryLabel.setVisible(true);
+                TotalSalaryLabel.setManaged(true);
+            } else {
+                TotalSalaryLabel.setVisible(false);
+                TotalSalaryLabel.setManaged(false);
+            }
+        } catch (NumberFormatException e) {
             TotalSalaryLabel.setVisible(false);
             TotalSalaryLabel.setManaged(false);
-
         }
 
     }
@@ -192,8 +194,10 @@ public class addController {
     private void clearError(){
 
         for(Label error:errorLabel.values()){
+            if(error!=null){
             error.setVisible(false);
             error.setManaged(false);
+            }
         }
 
     }
@@ -208,7 +212,7 @@ public class addController {
     }
 
     public void holdAdd() throws IOException {
-
+            System.out.println("Add clicked! manger = " + manger);
             clearError();
             String Name=FullNameField.getText();
             Boolean parseError=false;
@@ -280,7 +284,7 @@ public class addController {
 
             }
             catch (validationException e ) {
-
+                System.out.println("Validation errors: " + e.getErrors());
                 Map<String,String>errors=e.getErrors();
                 for(String error:errors.keySet()){
                     Label s=errorLabel.get(error);

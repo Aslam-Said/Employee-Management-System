@@ -7,12 +7,12 @@ public class FullTimeEmployee extends Employee{
     public FullTimeEmployee( gender Gender, type Type, int age, Department department,
                             String name, double monthlyBonus, double monthlySalary) {
         super(Gender, Type, age, department, name);
-        if(MonthlySalary<=0)
-            errors.put("Monthly Salary","Invalid Monthly salary: it must be greater than zero");
+        if(monthlySalary<=0)
+            errors.put("MonthlySalary","Invalid Monthly salary: it must be greater than zero");
         else
             MonthlySalary = monthlySalary;
-        if(MonthlyBonus<=0)
-            errors.put("Monthly Bonus","Invalid Monthly Bonus :it must be greater than zero");
+        if(monthlyBonus<=0)
+            errors.put("MonthlyBonus","Invalid Monthly Bonus :it must be greater than zero");
         else
             MonthlyBonus = monthlyBonus;
 
