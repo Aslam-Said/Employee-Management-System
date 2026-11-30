@@ -44,7 +44,7 @@ public class Manager {
 
     }
 
-    public Manager getInstance() throws IOException {
+    public static Manager getInstance() throws IOException {
         if(manager==null)
             return new Manager();
         else
