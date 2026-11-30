@@ -13,7 +13,6 @@ public class HomeControlloer {
 
     @FXML
     private BorderPane contentPane;
-    private Manager manager=null;
 
     private <T> T loadPage(String path) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
@@ -24,7 +23,7 @@ public class HomeControlloer {
 
     public  void showAdd() throws IOException {
         addController c=loadPage("/view/Add.fxml");
-        c.setManger(manager.getInstance());
+        c.setManger(Manager.getInstance());
     }
 
 }
