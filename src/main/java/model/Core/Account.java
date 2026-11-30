@@ -18,6 +18,8 @@ public class Account {
         return username;
     }
 
+    public String getPassword(){return password;}
+
     public boolean getLoggedIn() {
         return loggedIn;
     }
