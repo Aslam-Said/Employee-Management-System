@@ -215,8 +215,7 @@ The GUI only handles user input and display. All business logic lives in `Manage
 
 ## UML Class Diagram
 
-The class diagram is in `docs/EMS_Class_Diagram.drawio`.
-Open it at [app.diagrams.net]([https://app.diagrams.net](https://drive.google.com/file/d/1cirqNzxfz74MoOaheonQhHv_keahh1WE/view?usp=sharing)) → **File → Open from → Device**.
+📊 **[View the UML Class Diagram](https://drive.google.com/file/d/1cirqNzxfz74MoOaheonQhHv_keahh1WE/view?usp=sharing)**
 
 ---
 
