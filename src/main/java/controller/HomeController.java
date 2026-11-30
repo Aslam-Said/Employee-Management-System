@@ -29,7 +29,10 @@ public class HomeController {
     public void showView()throws IOException{
         ViewController v=loadPage("/view/View.fxml");
         v.setManager(Manager.getInstance());
+    }
 
+    public void showHome()throws IOException{
+        HomeController h =loadPage("/view/Home.fxml");
     }
 
 }
