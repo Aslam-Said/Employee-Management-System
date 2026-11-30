@@ -2,8 +2,10 @@ package controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.Node;
+import model.Core.Login;
 import model.Manager.Manager;
 
 import java.io.IOException;
@@ -35,6 +37,15 @@ public class HomeController {
         ViewController v=loadPage("/view/View.fxml");
         v.setManager(Manager.getInstance());
 
+    }
+
+    public void logoutButton() throws IOException {
+        Boolean ret = Manager.getInstance().logoutButtonAction();
+        if(ret){
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/Login.fxml"));
+            Parent root = loader.load();
+            contentPane.getScene().setRoot(root);
+        }
     }
 
 }

@@ -15,7 +15,7 @@
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showAdd" prefWidth="100.0" text="Add" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showUpdate" prefWidth="100.0" text="Update" />
             <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#showView" prefWidth="100.0" text="View" />
-            <Button maxWidth="-Infinity" mnemonicParsing="false" prefWidth="100.0" text="Logout">
+            <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#logoutButton" prefWidth="100.0" text="Logout">
                <VBox.margin>
                   <Insets top="350.0" />
                </VBox.margin>
